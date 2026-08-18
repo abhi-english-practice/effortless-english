@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APTIS DOSSIER · English Trauma</title>
+<style>
+:root{--bg:#0b0e12;--panel:#12171d;--panel2:#1a2027;--line:#303843;--text:#f4f7fb;--muted:#9aa6b2;--yellow:#ffd83d;--cyan:#7ce8ff;--green:#7ee787;--red:#ff7b72}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 14% 0%,rgba(124,232,255,.07),transparent 28%),radial-gradient(circle at 88% 0%,rgba(255,216,61,.06),transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.shell{width:min(1120px,calc(100% - 28px));margin:20px auto 28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.brand{font-size:.78rem;font-weight:950;letter-spacing:.16em} .brand:before{content:"◇";color:var(--yellow);font-size:1.35rem;margin-right:8px}
+.mode-label{font-size:.74rem;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.card{border:1px solid var(--line);border-radius:21px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 30%),var(--panel);box-shadow:0 20px 55px rgba(0,0,0,.36);overflow:hidden}
+.header{padding:18px 20px 16px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.72rem;font-weight:950;letter-spacing:.15em;color:var(--yellow);text-transform:uppercase}
+.headerline{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-top:5px}
+h1{margin:0;font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.05;letter-spacing:-.04em}
+.source{color:var(--muted);font-size:.78rem;line-height:1.4;text-align:right;white-space:nowrap}
+.mode-tabs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line);background:#0e1318}
+.mode-tab{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:#131920;color:var(--muted);font:inherit;font-size:.78rem;font-weight:900;cursor:pointer}
+.mode-tab.active{background:var(--yellow);border-color:var(--yellow);color:#071014}
+.panel{display:none} .panel.active{display:block}
+
+/* Runner */
+.runner{padding:18px 20px 20px}
+.toolbar{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:17px;background:#0e1318;margin-bottom:12px}
+.timer{min-width:92px;text-align:center;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:#0a0f14}
+.timer small{display:block;font-size:.61rem;color:var(--muted);letter-spacing:.14em}
+.timer strong{display:block;font-size:1.55rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.info-title{font-size:.82rem;font-weight:950;letter-spacing:.06em} .info-sub{color:var(--muted);font-size:.74rem;margin-top:3px}
+.pace{display:flex;gap:7px;align-items:center} .pace button{border:1px solid var(--line);background:#131a21;color:var(--muted);padding:8px 10px;border-radius:11px;font:inherit;font-size:.72rem;font-weight:900;cursor:pointer}
+.pace button.active{background:var(--yellow);border-color:var(--yellow);color:#071014}
+.status{display:flex;align-items:center;gap:8px;margin:10px 2px 14px;color:var(--muted);font-size:.82rem;font-weight:800} .dot{width:8px;height:8px;border-radius:999px;background:var(--muted)}
+.reading{position:relative;min-height:470px;max-height:62vh;overflow:auto;padding:26px 24px 30px 29px;border:1px solid var(--line);border-radius:19px;background:var(--panel2)}
+.reading:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--yellow),var(--cyan))}
+.text{margin:0;font-size:clamp(1.12rem,2vw,1.52rem);line-height:1.82;font-weight:630;letter-spacing:-.012em}
+.chunk{display:inline;color:rgba(244,247,251,.30);padding:2px 3px;border-radius:8px;transition:color .13s,background .13s,font-weight .13s,box-shadow .13s}
+.chunk.done{color:rgba(244,247,251,.72);font-weight:700} .chunk.active{color:#071014!important;background:var(--yellow)!important;font-weight:950!important;box-shadow:0 0 0 5px rgba(255,216,61,.10)}
+.ready{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(8,11,14,.93);backdrop-filter:blur(5px);z-index:4} .ready.show{display:grid}
+.ready-k{font-size:.72rem;font-weight:950;letter-spacing:.18em;color:var(--yellow)} .ready-n{font-size:7rem;font-weight:950;line-height:.9;margin:10px 0} .ready-note{font-size:.9rem;color:var(--muted)}
+.progress{height:7px;border:1px solid var(--line);background:#0c1116;border-radius:999px;overflow:hidden;margin-top:12px} .pbar{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--cyan))}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.72rem;margin-top:8px}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:14px}
+.ctrl{border:1px solid var(--line);border-radius:14px;background:#11171d;color:var(--text);padding:13px 14px;font:inherit;font-weight:900;cursor:pointer} .ctrl.primary{background:var(--yellow);border-color:var(--yellow);color:#071014}
+
+/* Study */
+.study{padding:18px 20px 22px}
+.study-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{border:1px solid var(--line);background:#0e1318;border-radius:13px;padding:10px 12px} .stat strong{display:block;font-size:1.15rem} .stat span{font-size:.7rem;color:var(--muted)}
+.study-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.legend{display:flex;gap:8px;flex-wrap:wrap} .legend-item{font-size:.72rem;font-weight:900;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#0f141a;color:var(--muted)}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px} .swatch.colloc{background:var(--yellow)} .swatch.vocab{background:var(--cyan)}
+.study-note{color:var(--muted);font-size:.75rem}
+.study-grid-head{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:15px 15px 0 0;overflow:hidden;background:#0e1318}
+.study-grid-head div{padding:11px 14px;font-size:.75rem;font-weight:950;letter-spacing:.1em;text-transform:uppercase} .study-grid-head div+div{border-left:1px solid var(--line)}
+.study-list{border:1px solid var(--line);border-top:0;border-radius:0 0 15px 15px;overflow:hidden}
+.study-row{display:grid;grid-template-columns:1fr 1fr;background:var(--panel2)} .study-row:nth-child(even){background:#171d24} .study-row+.study-row{border-top:1px solid var(--line)}
+.study-cell{position:relative;display:grid;grid-template-columns:32px 1fr;gap:7px;padding:14px 15px;align-items:start} .study-cell+.study-cell{border-left:1px solid var(--line)}
+.study-cell p{margin:0;font-size:1rem;line-height:1.7} .study-cell.en p{color:#f5f7fa;font-weight:610} .study-cell.vi p{color:#cbd3dc}
+.num{font-size:.67rem;color:#65717e;font-weight:900;padding-top:5px}
+mark{border:0;border-radius:6px;padding:1px 3px;cursor:pointer;font:inherit}
+mark.colloc{background:rgba(255,216,61,.19);color:#ffe774;border-bottom:1px solid rgba(255,216,61,.65);font-weight:800}
+mark.vocab{background:rgba(124,232,255,.16);color:#9becff;border-bottom:1px solid rgba(124,232,255,.6);font-weight:800}
+mark:hover,mark:focus{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.note-card{position:sticky;bottom:10px;margin-top:14px;border:1px solid #495461;border-radius:15px;background:rgba(10,15,20,.96);backdrop-filter:blur(8px);padding:13px 15px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.note-card.show{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start} .note-badge{font-size:.64rem;font-weight:950;letter-spacing:.08em;background:var(--yellow);color:#071014;padding:6px 8px;border-radius:8px}
+.note-card.vocab .note-badge{background:var(--cyan)} .note-main strong{display:block;font-size:1rem} .meaning{margin-top:3px;color:#e7edf3;font-size:.85rem} .gloss{margin-top:4px;color:var(--muted);font-size:.75rem}
+.note-close{border:0;background:transparent;color:var(--muted);font-size:1.15rem;cursor:pointer}
+
+@media(max-width:760px){.headerline{display:block}.source{text-align:left;margin-top:9px;white-space:normal}.toolbar{grid-template-columns:1fr auto}.timer{grid-row:1/span 2}.pace{grid-column:2}.study-grid-head{display:none}.study-row{display:block}.study-cell+.study-cell{border-left:0;border-top:1px dashed #3a434d}.study-cell.vi:before{content:"VI";position:absolute;right:13px;top:10px;color:#65717e;font-size:.61rem;font-weight:950}.reading{max-height:none;min-height:430px}}
+@media(max-width:520px){.shell{width:calc(100% - 16px);margin:8px auto 18px}.mode-label{display:none}.header,.runner,.study{padding-left:14px;padding-right:14px}.toolbar{display:block}.timer{display:inline-block;margin-bottom:10px}.pace{margin-top:10px;flex-wrap:wrap}.controls{grid-template-columns:1fr}.text{line-height:1.72}.mode-tabs{padding:10px 14px}.note-card.show{grid-template-columns:1fr auto}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topbar"><div class="brand">APTIS DOSSIER</div><div class="mode-label">BOOK PASSAGE · RUNNER + STUDY MODE</div></div>
+<section class="card">
+<div class="header"><div class="eyebrow">Reading Practice</div><div class="headerline"><h1>English Trauma</h1><div class="source">SOURCE · BOOK EXCERPT<br>369 words</div></div></div>
+<div class="mode-tabs"><button class="mode-tab active" data-panel="runnerPanel">READING RUNNER</button><button class="mode-tab" data-panel="studyPanel">STUDY · EN / VI</button></div>
+
+<section class="panel active" id="runnerPanel"><div class="runner">
+<div class="toolbar"><div class="timer"><small>REMAINING</small><strong id="timer">3:00</strong></div><div><div class="info-title">Follow the highlighted phrase.</div><div class="info-sub">10 seconds to prepare · default reading time: 3 minutes</div></div><div class="pace"><button data-seconds="150">2:30</button><button class="active" data-seconds="180">3:00</button><button data-seconds="210">3:30</button></div></div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Ready to begin</span></div>
+<div class="reading"><div class="ready" id="readyOverlay"><div><div class="ready-k">GET READY</div><div class="ready-n" id="readyN">10</div><div class="ready-note">Scan the first lines. Start reading when the countdown ends.</div></div></div><p class="text" id="text"></p></div>
+<div class="progress"><div class="pbar" id="pbar"></div></div><div class="meta"><span id="chunkMeta">0 / 44 chunks</span><span id="paceMeta">3:00 · approx. 123 wpm</span></div>
+<div class="controls"><button class="ctrl primary" id="startBtn">START · 10s READY</button><button class="ctrl" id="pauseBtn">PAUSE</button><button class="ctrl" id="restartBtn">RESTART</button></div>
+</div></section>
+
+<section class="panel" id="studyPanel"><div class="study">
+<div class="study-summary"><div class="stat"><strong>29</strong><span>SENTENCES</span></div><div class="stat"><strong>32</strong><span>COLLOCATIONS / PATTERNS</span></div><div class="stat"><strong>19</strong><span>KEY VOCAB</span></div></div>
+<div class="study-tools"><div class="legend"><span class="legend-item"><i class="swatch colloc"></i>Collocation / pattern</span><span class="legend-item"><i class="swatch vocab"></i>Difficult vocabulary</span></div><div class="study-note">Click any highlighted item for meaning and usage.</div></div>
+<div class="study-grid-head"><div>English · Original</div><div>Tiếng Việt · Meaning</div></div>
+<div class="study-list"><div class="study-row">
+      <div class="study-cell en"><span class="num">01</span><p>My <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="teaching experiences" data-vi="trải nghiệm giảng dạy" data-gloss="experience gained through teaching">teaching experiences</mark> in <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="different parts of the world" data-vi="nhiều nơi khác nhau trên thế giới" data-gloss="varied locations around the world">different parts of the world</mark> <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="convinced" data-vi="khiến tin / thuyết phục" data-gloss="made someone believe something">convinced</mark> me that <mark class="colloc" tabindex="0" data-type="PATTERN" data-phrase="something is wrong with" data-vi="có điều gì đó không ổn với" data-gloss="a common pattern for identifying a problem">something is wrong with</mark> English education.</p></div>
+      <div class="study-cell vi"><span class="num">01</span><p>Những trải nghiệm giảng dạy ở nhiều nơi khác nhau trên thế giới khiến tôi tin rằng có điều gì đó không ổn trong việc dạy và học tiếng Anh.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">02</span><p>Everywhere I went, it was <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="the same situation" data-vi="tình hình tương tự" data-gloss="a situation that remains unchanged">the same situation</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">02</span><p>Ở đâu tôi đến, tình hình cũng giống nhau.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">03</span><p>The students were bored, <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="frustrated" data-vi="thất vọng, bực bội" data-gloss="annoyed because progress is difficult">frustrated</mark>, <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="stressed" data-vi="căng thẳng" data-gloss="under mental pressure">stressed</mark>, and nervous.</p></div>
+      <div class="study-cell vi"><span class="num">03</span><p>Học viên cảm thấy buồn chán, thất vọng, căng thẳng và lo lắng.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">04</span><p>Most students, even after <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="years of studying English" data-vi="nhiều năm học tiếng Anh" data-gloss="a long period of English study">years of studying English</mark>, failed to <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="speak the language fluently" data-vi="nói ngôn ngữ một cách trôi chảy" data-gloss="natural phrase for speaking ability">speak the language fluently</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">04</span><p>Phần lớn học viên, ngay cả sau nhiều năm học tiếng Anh, vẫn không thể nói ngôn ngữ này một cách trôi chảy.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">05</span><p>You are not alone, because it’s <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="a global problem" data-vi="một vấn đề toàn cầu" data-gloss="a problem affecting many countries">a global problem</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">05</span><p>Bạn không hề đơn độc, bởi đây là một vấn đề mang tính toàn cầu.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">06</span><p>One of my students, Seiko from Japan, described this <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="combination of failure and stress" data-vi="sự kết hợp giữa thất bại và căng thẳng" data-gloss="two factors occurring together">combination of failure and stress</mark> as “English <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="trauma" data-vi="chấn thương / sang chấn" data-gloss="a deep physical or psychological injury">trauma</mark>.”</p></div>
+      <div class="study-cell vi"><span class="num">06</span><p>Một học viên của tôi, Seiko đến từ Nhật Bản, đã mô tả sự kết hợp giữa thất bại và căng thẳng này là “chấn thương tiếng Anh”.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">07</span><p>Seiko said that she hated English.</p></div>
+      <div class="study-cell vi"><span class="num">07</span><p>Seiko nói rằng cô ấy ghét tiếng Anh.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">08</span><p>She felt that learning English was boring and stressful and speaking English was even worse.</p></div>
+      <div class="study-cell vi"><span class="num">08</span><p>Cô cảm thấy việc học tiếng Anh vừa nhàm chán vừa căng thẳng, còn việc nói tiếng Anh thì thậm chí còn tệ hơn.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">09</span><p>In fact, the thought of <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="speaking to a native speaker" data-vi="nói chuyện với người bản ngữ" data-gloss="common language-learning phrase">speaking to a native speaker</mark> immediately made Seiko <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="feel extremely nervous and shy" data-vi="cảm thấy cực kỳ lo lắng và rụt rè" data-gloss="strong emotional reaction">feel extremely nervous and shy</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">09</span><p>Trên thực tế, chỉ cần nghĩ đến việc nói chuyện với một người bản ngữ cũng lập tức khiến Seiko cảm thấy vô cùng lo lắng và rụt rè.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">10</span><p>Seiko felt she had <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="developed a psychological problem" data-vi="hình thành một vấn đề tâm lý" data-gloss="develop + problem is a common academic pattern">developed a psychological problem</mark> with English and had named it “English <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="trauma" data-vi="chấn thương / sang chấn" data-gloss="a deep physical or psychological injury">trauma</mark>.”</p></div>
+      <div class="study-cell vi"><span class="num">10</span><p>Seiko cảm thấy mình đã hình thành một vấn đề tâm lý liên quan đến tiếng Anh và gọi nó là “chấn thương tiếng Anh”.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">11</span><p>A “<mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="trauma" data-vi="chấn thương / sang chấn" data-gloss="a deep physical or psychological injury">trauma</mark>” is a <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="deep wound or injury" data-vi="vết thương hoặc tổn thương sâu" data-gloss="literal definition of trauma">deep wound or injury</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">11</span><p>“Trauma” là một vết thương hoặc tổn thương sâu.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">12</span><p>“How sad,” I thought to myself, “that so many people now think of English as a kind of <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="injury" data-vi="tổn thương" data-gloss="physical or mental harm">injury</mark> or <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="mental disease" data-vi="bệnh lý tinh thần" data-gloss="a disorder affecting the mind">mental disease</mark>.”</p></div>
+      <div class="study-cell vi"><span class="num">12</span><p>“Thật đáng buồn,” tôi tự nghĩ, “khi quá nhiều người giờ đây xem tiếng Anh như một dạng tổn thương hoặc bệnh lý tinh thần.”</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">13</span><p><mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="Throughout" data-vi="trong suốt" data-gloss="during the whole period">Throughout</mark> my <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="teaching career" data-vi="sự nghiệp giảng dạy" data-gloss="professional career in teaching">teaching career</mark> I’ve met many students who had <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="similar feelings about English" data-vi="cảm xúc tương tự về tiếng Anh" data-gloss="similar feelings about + topic">similar feelings about English</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">13</span><p>Trong suốt sự nghiệp giảng dạy, tôi đã gặp nhiều học viên có cảm xúc tương tự đối với tiếng Anh.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">14</span><p>I discovered that Seiko was not alone.</p></div>
+      <div class="study-cell vi"><span class="num">14</span><p>Tôi nhận ra rằng Seiko không phải là trường hợp duy nhất.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">15</span><p>Rather, “English <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="trauma" data-vi="chấn thương / sang chấn" data-gloss="a deep physical or psychological injury">trauma</mark>” is a <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="global epidemic" data-vi="hiện tượng lan rộng toàn cầu" data-gloss="metaphorical use for a widespread problem">global epidemic</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">15</span><p>Đúng hơn, “chấn thương tiếng Anh” là một hiện tượng lan rộng trên toàn cầu.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">16</span><p>Though most people feel they must <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="learn to speak English" data-vi="học nói tiếng Anh" data-gloss="learn to + verb">learn to speak English</mark>, very few seem to enjoy it.</p></div>
+      <div class="study-cell vi"><span class="num">16</span><p>Mặc dù phần lớn mọi người cảm thấy họ phải học nói tiếng Anh, nhưng rất ít người thực sự có vẻ thích việc đó.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">17</span><p>Most who learn the language <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="struggle with" data-vi="vật lộn với / gặp khó khăn với" data-gloss="have difficulty dealing with something">struggle with</mark> the same <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="feelings of nervousness and frustration" data-vi="cảm giác lo lắng và thất vọng" data-gloss="feelings of + noun">feelings of nervousness and frustration</mark> that Seiko had.</p></div>
+      <div class="study-cell vi"><span class="num">17</span><p>Phần lớn những người học ngôn ngữ này đều vật lộn với cùng cảm giác lo lắng và thất vọng như Seiko.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">18</span><p>As I <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="encountered" data-vi="gặp phải" data-gloss="came across or experienced">encountered</mark> this problem more and more, I began to <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="look for the root causes" data-vi="tìm nguyên nhân gốc rễ" data-gloss="find the fundamental causes of a problem">look for the root causes</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">18</span><p>Khi tôi gặp vấn đề này ngày càng nhiều, tôi bắt đầu tìm kiếm những nguyên nhân gốc rễ.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">19</span><p>I realized that before I <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="found a solution" data-vi="tìm ra giải pháp" data-gloss="find a solution to a problem">found a solution</mark>, I needed to <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="understand the problem" data-vi="hiểu rõ vấn đề" data-gloss="understand + problem">understand the problem</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">19</span><p>Tôi nhận ra rằng trước khi tìm ra giải pháp, tôi cần phải hiểu rõ vấn đề.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">20</span><p>Just as a doctor must first <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="diagnose a disease" data-vi="chẩn đoán bệnh" data-gloss="medical collocation">diagnose a disease</mark> before treating it.</p></div>
+      <div class="study-cell vi"><span class="num">20</span><p>Giống như một bác sĩ trước tiên phải chẩn đoán bệnh trước khi điều trị.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">21</span><p>Think about it.</p></div>
+      <div class="study-cell vi"><span class="num">21</span><p>Hãy nghĩ về điều đó.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">22</span><p>What is <mark class="colloc" tabindex="0" data-type="PATTERN" data-phrase="the cause of" data-vi="nguyên nhân của" data-gloss="the cause of + noun">the cause of</mark> all this <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="misery" data-vi="sự khổ sở" data-gloss="great unhappiness or suffering">misery</mark> and failure?</p></div>
+      <div class="study-cell vi"><span class="num">22</span><p>Nguyên nhân của tất cả sự khổ sở và thất bại này là gì?</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">23</span><p>Why do so many people fail to speak English <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="effortlessly" data-vi="một cách dễ dàng, không gắng sức" data-gloss="without apparent effort">effortlessly</mark> <mark class="colloc" tabindex="0" data-type="PATTERN" data-phrase="despite years of study" data-vi="mặc dù đã học nhiều năm" data-gloss="despite + noun phrase">despite years of study</mark>?</p></div>
+      <div class="study-cell vi"><span class="num">23</span><p>Tại sao nhiều người vẫn không thể nói tiếng Anh một cách tự nhiên, dễ dàng mặc dù đã học trong nhiều năm?</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">24</span><p>What is wrong with English education?</p></div>
+      <div class="study-cell vi"><span class="num">24</span><p>Điều gì đang không ổn trong giáo dục tiếng Anh?</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">25</span><p>The first and most obvious problem I found with schools was the way in which they teach English.</p></div>
+      <div class="study-cell vi"><span class="num">25</span><p>Vấn đề đầu tiên và rõ ràng nhất tôi nhận thấy ở các trường học là cách họ dạy tiếng Anh.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">26</span><p>Most schools, everywhere in the world, use the <mark class="colloc" tabindex="0" data-type="TERM" data-phrase="grammar translation method" data-vi="phương pháp ngữ pháp – dịch" data-gloss="traditional language-teaching method">grammar translation method</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">26</span><p>Phần lớn các trường học trên khắp thế giới sử dụng phương pháp ngữ pháp – dịch.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">27</span><p>As the name <mark class="vocab" tabindex="0" data-type="VOCAB" data-phrase="implies" data-vi="hàm ý / ngụ ý" data-gloss="suggests without stating directly">implies</mark>, <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="the focus of this method" data-vi="trọng tâm của phương pháp này" data-gloss="the focus of + noun">the focus of this method</mark> is on <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="grammar analysis" data-vi="phân tích ngữ pháp" data-gloss="analysis of grammar">grammar analysis</mark> and the <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="memorization of translated vocabulary" data-vi="việc ghi nhớ từ vựng đã dịch" data-gloss="memorization of + noun">memorization of translated vocabulary</mark>.</p></div>
+      <div class="study-cell vi"><span class="num">27</span><p>Đúng như tên gọi, phương pháp này tập trung vào việc phân tích ngữ pháp và ghi nhớ từ vựng đã được dịch.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">28</span><p>This method breaks English into <mark class="colloc" tabindex="0" data-type="PATTERN" data-phrase="an endless series of" data-vi="một chuỗi vô tận các" data-gloss="an endless series of + plural noun">an endless series of</mark> <mark class="colloc" tabindex="0" data-type="TERM" data-phrase="grammar formulas" data-vi="công thức ngữ pháp" data-gloss="rules represented as formulas">grammar formulas</mark> to memorize.</p></div>
+      <div class="study-cell vi"><span class="num">28</span><p>Phương pháp này chia tiếng Anh thành một chuỗi vô tận các công thức ngữ pháp cần phải ghi nhớ.</p></div>
+    </div>
+<div class="study-row">
+      <div class="study-cell en"><span class="num">29</span><p>Of course, each grammar formula <mark class="colloc" tabindex="0" data-type="COLLOCATION" data-phrase="has exceptions" data-vi="có ngoại lệ" data-gloss="a rule or formula has exceptions">has exceptions</mark> and these must be memorized too.</p></div>
+      <div class="study-cell vi"><span class="num">29</span><p>Tất nhiên, mỗi công thức ngữ pháp đều có ngoại lệ, và những ngoại lệ này cũng phải được ghi nhớ.</p></div>
+    </div></div>
+<div class="note-card" id="noteCard"><div class="note-badge" id="noteBadge">COLLOCATION</div><div class="note-main"><strong id="notePhrase"></strong><div class="meaning" id="noteVi"></div><div class="gloss" id="noteGloss"></div></div><button class="note-close" id="noteClose">×</button></div>
+</div></section>
+</section>
+</main>
+
+<script>
+const tabs=[...document.querySelectorAll('.mode-tab')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));panels.forEach(p=>p.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.panel).classList.add('active')}));
+
+const chunks=["My teaching experiences in different parts of the world convinced", "me that something is wrong with English education.", "Everywhere I went, it was the same situation.", "The students were bored, frustrated, stressed, and nervous.", "Most students, even after years of studying English,", "failed to speak the language fluently.", "You are not alone, because it’s a global problem.", "One of my students, Seiko from Japan,", "described this combination of failure and stress as “English trauma.”", "Seiko said that she hated English.", "She felt that learning English was boring and stressful and", "speaking English was even worse.", "In fact, the thought of speaking to a native speaker", "immediately made Seiko feel extremely nervous and shy.", "Seiko felt she had developed a psychological problem with English", "and had named it “English trauma.”", "A “trauma” is a deep wound or injury.", "“How sad,” I thought to myself, “that so many people", "now think of English as a kind of injury or mental disease.”", "Throughout my teaching career I’ve met many students who had", "similar feelings about English.", "I discovered that Seiko was not alone.", "Rather, “English trauma” is a global epidemic.", "Though most people feel they must learn to speak English,", "very few seem to enjoy it.", "Most who learn the language struggle with the same feelings", "of nervousness and frustration that Seiko had.", "As I encountered this problem more and more,", "I began to look for the root causes.", "I realized that before I found a solution,", "I needed to understand the problem.", "Just as a doctor must first diagnose a disease before treating it.", "Think about it.", "What is the cause of all this misery and failure?", "Why do so many people fail to speak English effortlessly", "despite years of study?", "What is wrong with English education?", "The first and most obvious problem I found with schools", "was the way in which they teach English.", "Most schools, everywhere in the world, use the grammar translation method.", "As the name implies, the focus of this method is", "on grammar analysis and the memorization of translated vocabulary.", "This method breaks English into an endless series of grammar formulas to memorize.", "Of course, each grammar formula has exceptions and these must be memorized too."],textEl=document.getElementById('text');
+chunks.forEach((c,i)=>{const s=document.createElement('span');s.className='chunk';s.textContent=c+(i<chunks.length-1?' ':'');textEl.appendChild(s)});
+const els=[...document.querySelectorAll('.chunk')],chunkMeta=document.getElementById('chunkMeta'),paceMeta=document.getElementById('paceMeta'),timerEl=document.getElementById('timer'),pbar=document.getElementById('pbar'),statusEl=document.getElementById('status'),dot=document.getElementById('dot'),readyOverlay=document.getElementById('readyOverlay'),readyN=document.getElementById('readyN'),startBtn=document.getElementById('startBtn'),pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),paceBtns=[...document.querySelectorAll('.pace button')];
+let duration=180,state='idle',prevState='idle',readyLeft=10,elapsed=0,raf=null,lastTs=0;
+function fmt(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function setStatus(t,c='var(--muted)'){statusEl.textContent=t;dot.style.background=c}
+function clearChunks(){els.forEach(el=>el.className='chunk')}
+function paint(progress){const exact=progress*chunks.length,idx=progress>=1?chunks.length:Math.min(chunks.length-1,Math.floor(exact));els.forEach((el,i)=>{el.className='chunk';if(i<idx)el.classList.add('done');else if(i===idx&&idx<chunks.length)el.classList.add('active')});pbar.style.width=`${Math.min(100,progress*100)}%`;chunkMeta.textContent=`${Math.min(chunks.length,Math.floor(exact))} / ${chunks.length} chunks`;const active=document.querySelector('.chunk.active');if(active)active.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function reset(){cancelAnimationFrame(raf);state='idle';prevState='idle';readyLeft=10;elapsed=0;lastTs=0;readyOverlay.classList.remove('show');readyN.textContent='10';timerEl.textContent=fmt(duration);pbar.style.width='0%';chunkMeta.textContent=`0 / ${chunks.length} chunks`;clearChunks();setStatus('Ready to begin');startBtn.textContent='START · 10s READY';pauseBtn.textContent='PAUSE'}
+function loop(now){if(state!=='ready'&&state!=='reading')return;if(!lastTs)lastTs=now;const dt=(now-lastTs)/1000;lastTs=now;if(state==='ready'){readyLeft-=dt;readyN.textContent=Math.max(0,Math.ceil(readyLeft));if(readyLeft<=0){state='reading';elapsed=0;lastTs=now;readyOverlay.classList.remove('show');setStatus('Reading in progress','var(--yellow)');paint(0)}}else{elapsed+=dt;const progress=Math.min(1,elapsed/duration);timerEl.textContent=fmt(duration-elapsed);paint(progress);if(progress>=1){state='done';timerEl.textContent='0:00';pbar.style.width='100%';els.forEach(el=>el.className='chunk done');chunkMeta.textContent=`${chunks.length} / ${chunks.length} chunks`;setStatus('Finished · restart for another round','var(--green)');startBtn.textContent='START AGAIN';return}}raf=requestAnimationFrame(loop)}
+function start(){reset();state='ready';readyLeft=10;readyOverlay.classList.add('show');readyN.textContent='10';setStatus('10-second preparation','var(--yellow)');startBtn.textContent='RUNNING';lastTs=performance.now();raf=requestAnimationFrame(loop)}
+paceBtns.forEach(btn=>btn.addEventListener('click',()=>{if(state!=='idle'&&state!=='done')return;paceBtns.forEach(b=>b.classList.remove('active'));btn.classList.add('active');duration=Number(btn.dataset.seconds);const mins=duration/60;timerEl.textContent=fmt(duration);paceMeta.textContent=`${fmt(duration)} · approx. ${Math.round(369/mins)} wpm`}));
+startBtn.addEventListener('click',start);
+pauseBtn.addEventListener('click',()=>{if(state==='ready'||state==='reading'){prevState=state;state='paused';cancelAnimationFrame(raf);pauseBtn.textContent='RESUME';setStatus('Paused','var(--red)')}else if(state==='paused'){state=prevState;lastTs=performance.now();pauseBtn.textContent='PAUSE';setStatus(state==='ready'?'10-second preparation':'Reading in progress','var(--yellow)');raf=requestAnimationFrame(loop)}});
+restartBtn.addEventListener('click',reset);
+
+const noteCard=document.getElementById('noteCard'),noteBadge=document.getElementById('noteBadge'),notePhrase=document.getElementById('notePhrase'),noteVi=document.getElementById('noteVi'),noteGloss=document.getElementById('noteGloss');
+document.querySelectorAll('mark').forEach(m=>m.addEventListener('click',()=>{noteBadge.textContent=m.dataset.type;notePhrase.textContent=m.dataset.phrase;noteVi.textContent=m.dataset.vi;noteGloss.textContent=m.dataset.gloss;noteCard.className='note-card show '+(m.classList.contains('vocab')?'vocab':'');noteCard.scrollIntoView({behavior:'smooth',block:'nearest'})}));
+document.getElementById('noteClose').addEventListener('click',()=>noteCard.className='note-card');
+</script>
+</body></html>
